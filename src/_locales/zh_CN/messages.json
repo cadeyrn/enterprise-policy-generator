@@ -308,9 +308,6 @@
   "policy_description_AIControls_Default": {
     "message": "Allow or block current and future AI features"
   },
-  "policy_description_AIControls_deprecation": {
-    "message": "This policy should only be used if Firefox ESR 140 needs to be supported. Otherwise, the newer AIControls policy should be used."
-  },
   "policy_description_AIControls_LinkPreviewKeyPoints": {
     "message": "Summary for link preview"
   },
@@ -1091,21 +1088,6 @@
   "policy_description_FirefoxSuggest_WebSuggestions": {
     "message": "Show non-sponsored quick suggest results in the address bar (Firefox 146+: all suggestions)"
   },
-  "policy_description_GenerativeAI": {
-    "message": "Enable or disable generative AI"
-  },
-  "policy_description_GenerativeAI_Chatbot": {
-    "message": "LLM chatbot (e.g., ChatGPT, Google Gemini, Microsoft Copilot)"
-  },
-  "policy_description_GenerativeAI_Enabled": {
-    "message": "Enable or disable all of the features below"
-  },
-  "policy_description_GenerativeAI_LinkPreviews": {
-    "message": "AI summaries for link previews"
-  },
-  "policy_description_GenerativeAI_TabGroups": {
-    "message": "Suggestions for tab groups (group name, tabs)"
-  },
   "policy_description_GoToIntranetSiteForSingleWordEntryInAddressBar": {
     "message": "Force direct intranet site navigation instead of searching when typing single-word entries in the address bar"
   },
@@ -1735,9 +1717,6 @@
   },
   "policy_description_SupportMenu_Title": {
     "message": "标题"
-  },
-  "policy_description_TranslateEnabled": {
-    "message": "Enable or disable local translation feature"
   },
   "policy_description_UserMessaging": {
     "message": "Allow or prevent Firefox from messaging the user"

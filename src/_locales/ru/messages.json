@@ -308,9 +308,6 @@
   "policy_description_AIControls_Default": {
     "message": "Разрешить или блокировать текущие и будущие функции ИИ"
   },
-  "policy_description_AIControls_deprecation": {
-    "message": "Данная политика должна использоваться только при необходимости поддержки Firefox ESR 140. В противном случае следует использовать новую политику AIControls."
-  },
   "policy_description_AIControls_LinkPreviewKeyPoints": {
     "message": "Предварительный обзор ссылок"
   },
@@ -1091,21 +1088,6 @@
   "policy_description_FirefoxSuggest_WebSuggestions": {
     "message": "Показывать неспонсируемые предложения в адресной панели (Firefox 146+: все предложения)"
   },
-  "policy_description_GenerativeAI": {
-    "message": "Включить или отключить получение данных от ИИ"
-  },
-  "policy_description_GenerativeAI_Chatbot": {
-    "message": "Поставщик ИИ (например, ChatGPT, Google Gemini или Microsoft Copilot)"
-  },
-  "policy_description_GenerativeAI_Enabled": {
-    "message": "Включить или отключить все функции ниже"
-  },
-  "policy_description_GenerativeAI_LinkPreviews": {
-    "message": "Предварительный обзор ссылок ИИ"
-  },
-  "policy_description_GenerativeAI_TabGroups": {
-    "message": "Предложения для групп вкладок (имя группы, вкладки)"
-  },
   "policy_description_GoToIntranetSiteForSingleWordEntryInAddressBar": {
     "message": "Принудительная непосредственная навигация по сайту в интрасети вместо поиска при вводе отдельных слов в адресной строке"
   },
@@ -1735,9 +1717,6 @@
   },
   "policy_description_SupportMenu_Title": {
     "message": "Заголовок"
-  },
-  "policy_description_TranslateEnabled": {
-    "message": "Включить или отключить встроенный переводчик"
   },
   "policy_description_UserMessaging": {
     "message": "Разрешить или запретить Firefox отправлять сообщения пользователю"

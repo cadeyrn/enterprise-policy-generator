@@ -23,7 +23,6 @@
     "AIControls": {
       "availability": { "mainstream": "149.0.2", "esr": "153.0" },
       "tags": ["features"],
-      "exclude": ["GenerativeAI", "TranslateEnabled"],
       "schema": "object",
       "properties": [
         {
@@ -118,48 +117,6 @@
           ]
         }
       ]
-    },
-    "GenerativeAI": {
-      "availability": { "mainstream": "144.0", "esr": "140.4" },
-      "tags": ["features"],
-      "exclude": ["AIControls"],
-      "deprecation": "policy_description_AIControls_deprecation",
-      "schema": "object",
-      "lockable": true,
-      "properties": [
-        {
-          "name": "Enabled",
-          "label": "policy_description_GenerativeAI_Enabled",
-          "schema": "enum",
-          "preset": "enable_optional"
-        },
-        {
-          "name": "Chatbot",
-          "label": "policy_description_GenerativeAI_Chatbot",
-          "schema": "enum",
-          "preset": "enable_optional"
-        },
-        {
-          "name": "LinkPreviews",
-          "label": "policy_description_GenerativeAI_LinkPreviews",
-          "schema": "enum",
-          "preset": "enable_optional"
-        },
-        {
-          "name": "TabGroups",
-          "label": "policy_description_GenerativeAI_TabGroups",
-          "schema": "enum",
-          "preset": "enable_optional"
-        }
-      ]
-    },
-    "TranslateEnabled": {
-      "availability": { "mainstream": "126.0", "esr": "128.0" },
-      "tags": ["features"],
-      "exclude": ["AIControls"],
-      "deprecation": "policy_description_AIControls_deprecation",
-      "schema": "enum",
-      "preset": "enable"
     },
     "VisualSearchEnabled": {
       "availability": { "mainstream": "144.0", "esr": "153.0" },

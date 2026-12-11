@@ -430,6 +430,47 @@ const createBrowserRunner = (fixtures, importReportFixtures) => `
 
         const results = [];
 
+        for (const enabled of [true, false]) {
+          const saved = {
+            version: 2,
+            configuration: {
+              checkboxes: {
+                DisableTelemetry: true,
+                TranslateEnabled: true,
+                GenerativeAI: enabled,
+                GenerativeAI_Locked: true
+              },
+              selects: {
+                TranslateEnabled_select: 'false',
+                GenerativeAI_Enabled_select: 'false',
+                GenerativeAI_Chatbot_select: 'true'
+              }
+            }
+          };
+          const blocked = { Value: 'blocked', Locked: true };
+          const expected = { DisableTelemetry: true, AIControls: { Translations: blocked } };
+          if (enabled) {
+            Object.assign(expected.AIControls, {
+              SidebarChatbot: { Value: 'available', Locked: true },
+              SmartTabGroups: blocked,
+              SmartWindow: blocked,
+              LinkPreviewKeyPoints: blocked
+            });
+          }
+
+          Migrator.migrateConfiguration(saved);
+          const migrated = JSON.stringify(saved);
+          Migrator.migrateConfiguration(saved);
+          Serializer.unserialize(saved.configuration);
+          const phase = createPhaseResult('restore migrated configuration', expected, generatePoliciesViaButton());
+          results.push({
+            name: 'legacy AI migration with GenerativeAI ' + (enabled ? 'checked' : 'unchecked'),
+            phases: [phase],
+            ok: phase.ok && saved.version === 3 && migrated === JSON.stringify(saved) &&
+              !/GenerativeAI|TranslateEnabled/.test(migrated)
+          });
+        }
+
         for (const fixture of fixtures) {
           try {
             resetTestState();

@@ -160,6 +160,11 @@
         "SearXNG"
       ]
     },
-    "TranslateEnabled": false
+    "AIControls": {
+      "Translations": {
+        "Value": "blocked",
+        "Locked": true
+      }
+    }
   }
 }

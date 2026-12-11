@@ -308,9 +308,6 @@
   "policy_description_AIControls_Default": {
     "message": "Aktualne a pśichodne KI-funkcije dowóliś abo blokěrowaś"
   },
-  "policy_description_AIControls_deprecation": {
-    "message": "Toś ta směrnica měła se jano wužywaś, jolic Firefox ESR 140.0 musy se pódpěraś. Howac měła se nowša směrnica AIControls wužywaś."
-  },
   "policy_description_AIControls_LinkPreviewKeyPoints": {
     "message": "Zespominanje za pśeglěd wótkazow"
   },
@@ -1091,21 +1088,6 @@
   "policy_description_FirefoxSuggest_WebSuggestions": {
     "message": "Njesponserowane naraźenja w adresowem pólu pokazaś (Firefox 146+: wšykne naraźenja)"
   },
-  "policy_description_GenerativeAI": {
-    "message": "Generatiwnu KI zmóžniś abo znjemóžniś"
-  },
-  "policy_description_GenerativeAI_Chatbot": {
-    "message": "Chatbot LLM (na pśikład ChatGPT, Google Gemini, Microsoft Copilot)"
-  },
-  "policy_description_GenerativeAI_Enabled": {
-    "message": "Wšykne funkcije dołojce zmóžniś abo znjemóžniś"
-  },
-  "policy_description_GenerativeAI_LinkPreviews": {
-    "message": "Zespominanje KI za wótkazowy pśeglěd "
-  },
-  "policy_description_GenerativeAI_TabGroups": {
-    "message": "Naraźenja za kupki rejtarikow (mě kupki, rejtariki)"
-  },
   "policy_description_GoToIntranetSiteForSingleWordEntryInAddressBar": {
     "message": "Direktnu nawigaciju k intranetowym websedłam wunuzkaś, město togo aby se pytanje pśi zapodawanju zapiskow z jadnotliwych słowow do adresowego póla startowało"
   },
@@ -1735,9 +1717,6 @@
   },
   "policy_description_SupportMenu_Title": {
     "message": "Titel"
-  },
-  "policy_description_TranslateEnabled": {
-    "message": "Lokalnu pśełožowańsku funkciju zmóžniś abo znjemóžniś"
   },
   "policy_description_UserMessaging": {
     "message": "Dowóliś abo njedowóliś, až Firefox wužywarja informěrujo"
