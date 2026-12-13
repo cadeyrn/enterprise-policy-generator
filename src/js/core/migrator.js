@@ -11,6 +11,11 @@ class Migrator {
       for (const configuration of storage.configurations) {
         Migrator.#removeConflictingDownloadDirectory(configuration);
       }
+    },
+    2: storage => {
+      for (const configuration of storage.configurations) {
+        Migrator.#migrateAIControls(configuration.configuration);
+      }
     }
   };
 
@@ -96,6 +101,58 @@ class Migrator {
     }
 
     return updated;
+  }
+
+  /**
+   * Converts retired AI policy fields in a saved form.
+   *
+   * @param {object} form - the saved form state
+   *
+   * @returns {void}
+   */
+  static #migrateAIControls (form) {
+    const checkboxes = form?.checkboxes ?? {};
+    const selects = form?.selects ?? {};
+    const existing = checkboxes.AIControls;
+
+    const setFeature = (name, value, locked) => {
+      if (value === 'true' || value === 'false') {
+        checkboxes.AIControls = true;
+        selects[`AIControls_${name}_Value_select`] = value === 'true' ? 'available' : 'blocked';
+        if (locked) {
+          checkboxes[`AIControls_${name}_Locked`] = true;
+        }
+      }
+    };
+
+    const hasFeature = name => ['available', 'blocked'].includes(selects[`AIControls_${name}_Value_select`]) ||
+      checkboxes[`AIControls_${name}_Locked`];
+
+    if (checkboxes.TranslateEnabled && !(existing && (hasFeature('Default') || hasFeature('Translations')))) {
+      setFeature('Translations', selects.TranslateEnabled_select, true);
+    }
+
+    if (checkboxes.GenerativeAI && !existing) {
+      const fallback = selects.GenerativeAI_Enabled_select;
+      setFeature('SmartWindow', fallback, checkboxes.GenerativeAI_Locked);
+      for (const [name, feature] of Object.entries({
+        Chatbot: 'SidebarChatbot',
+        LinkPreviews: 'LinkPreviewKeyPoints',
+        TabGroups: 'SmartTabGroups'
+      })) {
+        const override = selects[`GenerativeAI_${name}_select`];
+        const value = ['true', 'false'].includes(override) ? override : fallback;
+        setFeature(feature, value, checkboxes.GenerativeAI_Locked);
+      }
+    }
+
+    delete checkboxes.TranslateEnabled;
+    delete checkboxes.GenerativeAI;
+    delete checkboxes.GenerativeAI_Locked;
+    delete selects.TranslateEnabled_select;
+    for (const name of ['Enabled', 'Chatbot', 'LinkPreviews', 'TabGroups']) {
+      delete selects[`GenerativeAI_${name}_select`];
+    }
   }
 
   /**
